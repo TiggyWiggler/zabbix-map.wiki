@@ -23,7 +23,7 @@ example: ```zabbix-map -map "test map" -ip "192.168.4.0\24, 192.168.4.101" -u ad
 			<td>name of the map in Zabbix. Will overwrite if existing.</td>
 		</tr>
 		<tr>	
-			<td><a href=#ip">-ip</a></td>
+			<td><a href="#ip">-ip</a></td>
 			<td>Can take multiple address or ranges. Must be comma seperated.<br/>
 			Can have single addresses (E.g. 192.168.4.1)<br/>
 			or hyphenated ranges (E.g. 192.168.4.0-.128 or 192.168.4.0-5.0)<br/>
