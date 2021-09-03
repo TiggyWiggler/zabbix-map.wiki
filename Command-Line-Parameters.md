@@ -1,4 +1,4 @@
-## usage
+## Usage
 
 You can view this information at the command line by typing ```zabbix-map -?```  
 
