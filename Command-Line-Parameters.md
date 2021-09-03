@@ -15,15 +15,15 @@ example: ```zabbix-map -map "test map" -ip "192.168.4.0\24, 192.168.4.101" -u ad
 	</thead>
 	<tbody>
 		<tr>
-			<td>[-ep](#ep)</td>
+			<td><a href="#ep">-ep</a></td>
 			<td>API Endpoint. Default http://localhost/api_jsonrpc.php</td>
 		</tr>
 		<tr>
-			<td>[-map](#map)</td>
+			<td><a href="#map">-map</a></td>
 			<td>name of the map in Zabbix. Will overwrite if existing.</td>
 		</tr>
 		<tr>	
-			<td>[-ip](#ip)</td>
+			<td><a href=#ip">-ip</a></td>
 			<td>Can take multiple address or ranges. Must be comma seperated.<br/>
 			Can have single addresses (E.g. 192.168.4.1)<br/>
 			or hyphenated ranges (E.g. 192.168.4.0-.128 or 192.168.4.0-5.0)<br/>
@@ -85,23 +85,21 @@ The name of the generated map within Zabbix if output mode is set to 'API' (whic
 <h3 id="ip">IP Addresses (-ip)</h3>
 IP address range filter. Only hosts whose IP address that matches the range or ranges defined here will be added to the generated map. Single IP address or address range, or a list containing a mixture of 0 or more elements of either type.  
 
-If no IP address filter is supplied the all hosts currently within the database are populated onto the generated map. Example:
-```zabbix-map
-
-```
+If no IP address filter is supplied the all hosts currently within the database are populated onto the generated map.  
+Example: ```zabbix-map```
 
 [[/images/SimpleMap.png|Example output with no IP filter]]  
 _Example output with no IP filter_ 
 
-When a single IP address is given then only one host (if one is matched) will be added to the map canvas, plus any pseudo hosts or hubs depending on the other settings (see later). Example:
-```zabbix-map -ip "10.16.161.53"```  
+When a single IP address is given then only one host (if one is matched) will be added to the map canvas, plus any pseudo hosts or hubs depending on the other settings (see later).  
+Example: ```zabbix-map -ip "10.16.161.53"```  
 
 [[/images/SingleDeviceMap.png|Single Device Map]]  
 _Map containing a single device_  
 
 It is possible to provide a range of IP addresses in one of two ways, firstly you can use a [CIDR range](https://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing) such as ```192.168.4.0/24``` which would include all hosts with IP addresses in the range of 192.168.4.0 to 192.168.4.255. From our example that we have been using in this Wiki page we could use ```10.16.161.48/29``` which would include all hosts with IP address in the range of 10.16.161.48 to 10.16.161.55.  
 
-[[/images/CIDR1.png|CIDR Output 1]] 
+[[/images/CIDR1.png|CIDR Output 1]]  
 _The result of a simple CIDR IP query_
 
 You can set the base IP address as anywhere within the resulting CIDR range and zabbix map will identify the correct base IP address automatically. For example, if you had mistakenly typed ```10.16.161.50/29``` where 10.16.161.50 is within the resultant CIDR range coming from 10.16.161.48/29, zabbix map will calculate 10.16.161.48 as the correct base address and use that instead.
@@ -111,8 +109,8 @@ The second way to calculate IP ranges is by providing the start and end address 
 Finally, groups of IP address or ranges can be separated by commas and a host will be included in the output file if it matches any of the terms supplied. From the previous CIDR IP query we see that we included the hosts 10.16.161.49 and 10.16.161.53 from the complete host collection, but it would be nice to also get the host 10.16.161.46 which is a host in the same tree. This can be achieved quite simply with the following command:  
 ```zabbix-map -ip "10.16.161.48/29, 10.16.161.46"```  
 
-[[/images/CIDRPlusSingleIP.png|CIDR Output with an additional single IP]] 
+[[/images/CIDRPlusSingleIP.png|CIDR Output with an additional single IP]]  
 _The result of a CIDR query plus a single IP address_
 
-We could even exclude the host 10.16.1611.48 which is included in the output by just listing the exact hosts we wanted.  
+We could even exclude the host 10.16.161.48 which is included in the output by just listing the exact hosts we wanted.  
 ```zabbix-map -ip "10.16.161.46, 10.16.161.49, 10.16.161.53"```  
