@@ -209,7 +209,7 @@ Note that the sub tree 10.17.104.102 is to the right of the sub tree line1-packa
 <h4>Clause Chaining</h4>
 It is possible to chain multiple clauses together so that we can define the order of our subtrees much more clearly. An example of a chained clause is shown here:  
 
-```zabbix-map -orderby "children, descendants"```
+```zabbix-map -orderby "children,descendants"```
 
 In this example zabbix map will order all of the sub trees according to the number of children below each node. Once this process is complete it will then check for any groups of sub trees where the number of children does not affect the order (for example where multiple sub trees have the same number of children) and then attempt to order them by descendants.  
 
