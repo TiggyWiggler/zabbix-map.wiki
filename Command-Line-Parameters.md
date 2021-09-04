@@ -54,8 +54,8 @@ example: ```zabbix-map -map "test map" -ip "192.168.4.0\24, 192.168.4.101" -u ad
 			children: order by number of children at one level below subject node.<br/>
 			generations: order by number levels (generations) below subject node.<br/>
 			For any order value suffix 'Desc' to reverse order. <br/>
-			Chain multiple orders with spaces. <br/>
-			example: <code>-orderby "descendants childrenDesc"</code></td>
+			Chain multiple orders with commas. <br/>
+			example: <code>-orderby "descendants,childrenDesc"</code></td>
 		</tr>
 		<tr>	
 			<td>-padding</td>
@@ -143,3 +143,88 @@ If you are experiencing unexpected behaviour with zabbix map and the generated m
 
 <h3 id="orderby">Order By</h3>
 This parameter allows you to define the order of nodes within all individual trees. This does not affect the order of the trees within the forest itself, which is the result of a 2D rectangle packing algorithm.
+
+At the time of writing there are six options, comprised of three order types ascending and the same three order types descending. Each type will be discussed along with an example output in Zabbix for that order by clause.
+
+Order by clauses can be chained so that multiple clauses can be given. e.g. ```zabbix-map -orderby "children, descendantsDesc```. In the previous example the nodes will be ordered according to the number of children under each node and where two or mode nodes have the same number of children they will then be ordered within their group according to the number of descendants they each have in descending order.
+
+<h4>Order By Blank</h4>
+If the order by clause is not set then the trees are presented in the order that they are output from the Zabbix API. The image below shows a selected sample of data with no order by clause applied.
+
+[[/images/OrderByBlank.png|Example map with no order by clause applied]]  
+_Example map with no order by clause applied_
+
+<h4>Order By Children</h4>
+This orders each tree and each sub tree according to the number of nodes immediately below the parent node. As with all order by clauses, this clause is applied at all levels of all sub trees and not just at the root level of each tree. Our selected example map is shown below with this order by clause applied.
+
+[[/images/OrderByChildren.png|Example map with Children order by clause applied]]  
+_Example map with order by children applied_
+
+While it is difficult to see the host details at this magnification factor, the host 10.17.104.87 which has three children nodes below it is on the furthest right. Where two or more subtrees have identical order by results (e.g. the nodes with zero children, or the two psuedo hubs with two children each) the order of the nodes should remain the same as if there was no order by clause applied between them, unless there are additional order by clauses as they can be chained (see later).
+
+You should also note that the order of the nodes line1-packaging and 10.17.104.102 respective to their shared parent follows the requirement of the order by clause thereby demonstrating that the order by clause is applied at all levels of all trees.
+
+<h4>Order By ChildrenDesc</h4>
+This is the same as order by children but in descending order.
+
+[[/images/OrderByChildrenDesc.png|Example map with Children descending order by clause applied]]  
+_Example map with order by children descending applied_
+
+Now you will note that host 10.17.104.87 which has three children nodes below it is on the furthest left position. You should also note that the other two sub trees with two children each at the level below them are to the right of host 10.17.104.87 but their respective order to each other is unchanged compared to order by children. This is an important distinction because it means that it is not true to say that order by children and order by children descending are the reverse of each other.
+
+You should also note that just as with order by children, the order of the nodes line1-packaging and 10.17.104.102 respective to their shared parent follows the requirement of the order by clause thereby reinforcing that the order by clause is applied at all levels of all trees.
+
+<h4>Order By Descendants</h4>
+This orders each tree and each sub tree according to the total number of descendant nodes that exist regardless of how many levels (how deep) those nodes appear. Whereas order by children only looks at the number of nodes immediately below a node, order by descedants looks at the total number of nodes including children, grandchildren, great grandchildren, etc.
+
+[[/images/OrderByDescendants.png|Example map with Descendants order by clause applied]]  
+_Example map with norder by descendants applied_
+
+In the example image above you see multiple nodes below the root node which each have zero children, and by extension zero descendants. Then we have three sub trees on the right of the image starting left to right with node (host) 10.17.104.87 which has a total of three children, and by extension a total of three descendants. Next we have the first pseudo hub which has two children and a total of six descendants, and finally we have the next pseudo hub with two children and a total of seven descendants. 
+
+Because in this example the two subtrees rooted on pseudo hubs have different numbers of descendants to each other, their order is set by the order by clause and not the order in which they were exported from the Zabbix API.
+
+<h4>Order By DescendantsDesc</h4>
+This is the same as order by descendants except in descending order.
+
+[[/images/OrderByDescendantsDesc.png|Example map with Descendants descending order by clause applied]]  
+_Example map with norder by descendants descending applied_
+
+<h4>Order By Generations</h4>
+Order the trees and sub trees according the number of generations below each node. This orders the trees according to their vertical depth and can produce more aesthetically pleasing designs. This clause ignores the total number of nodes in each sub tree and only considers how deep each sub tree happens to be.
+
+[[/images/OrderByGenerations.png|Example map with generations order by clause applied]]  
+_Example map with norder by generations applied_
+
+In this example we see that the two subtrees rooted by pseudo hubs each have the same number of generations and so their order is not affected in respect of each other. Note also that the sub tree 10.17.104.102 is to the left of the sub tree line1-packaging
+
+<h4>Order By GenerationsDesc</h4>
+The same as order by generations except in descending order.
+
+[[/images/OrderByGenerationsDesc.png|Example map with generations order by clause applied]]  
+_Example map with norder by generations applied_
+
+Note that the sub tree 10.17.104.102 is to the right of the sub tree line1-packaging.
+
+<h4>Clause Chaining</h4>
+It is possible to chain multiple clauses together so that we can define the order of our subtrees much more clearly. An example of a chained clause is shown here:  
+```zabbix-map -orderby "children, descendants"```
+
+In this example zabbix map will order all of the sub trees according to the number of children below each node. Once this process is complete it will then check for any groups of sub trees where the number of children does not affect the order (for example where multiple sub trees have the same number of children) and then attempt to order them by descendants.  
+
+As an example lets look again at this image from earlier where we applied the children order by clause to our data sample.  
+
+[[/images/OrderByChildren.png|Example map with Children order by clause applied]]  
+_Example map with order by children applied_
+
+You will note that all of the sub trees are ordered according to the number of children immediately below them, however two nodes called "Pseudo hub" below the root node 10.17.97.11 which each have two children. These two subtrees are not ordered against each other. Let's update our example to filter by children and then descendants.
+
+[[/images/OrderByChildrenDescendants.png|Example map with Children and Descendants order by clauses applied]]  
+_Example map with order by children, descendants applied_
+
+While the output looks no different, the order is now set according to both filters in the given sequence. We will not change the descendants clause to descendants descending to demonstrate this.
+
+[[/images/OrderByChildrenDescendantsDesc.png|Example map with Children and Descendants descending order by clauses applied]]  
+_Example map with order by children, descendants descending applied_
+
+Here we now see that the two nodes called "Pseudo hub" below the root node 10.17.97.11 have changed their respective positions so that they follow the order for descendants descending respective to each other. Note that this will not affect the order that was set previously respective to other nodes as a result of the children order by clause.
