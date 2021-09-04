@@ -1,4 +1,4 @@
-## Usage
+<h3 id="usage">Usage</h3>  
 
 You can view this information at the command line by typing ```zabbix-map -?```  
 
