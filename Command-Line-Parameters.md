@@ -30,13 +30,13 @@ example: ```zabbix-map -map "test map" -ip "192.168.4.0\24, 192.168.4.101" -u ad
 			or CIDR ranges (E.g. 192.168.4.0/24)</td>
 		</tr>
 		<tr>	
-			<td>-src</td>
+			<td><a href="#src">-src</a></td>
 			<td>Data source for the map {api,file}.</br>
 			if taken from file then cache file is source.<br/>
 			if api then data comes from live data and cache file is used to store results.</td>
 		</tr>
 		<tr>
-			<td>-out</td>
+			<td><a href="#out">-out</a></td>
 			<td>Where the resulting map should be outputted {api, bmp}.<br/>
 			If api then resultant map is sent to Zabbix.<br/>
 			If bmp then resultant map is output as a bitmap file in the local folder.<br/>
@@ -44,11 +44,11 @@ example: ```zabbix-map -map "test map" -ip "192.168.4.0\24, 192.168.4.101" -u ad
 			to the Zabbix rendered map.</td>
 		</tr>
 		<tr>	
-			<td>-cache</td>
+			<td><a href="#cache">-cache</a></td>
 			<td>name of the cache file.</td>
 		</tr>
 		<tr>	
-			<td>-orderby</td>
+			<td><a href="#orderby">-orderby</a></td>
 			<td>One or more order by values. Used to order host nodes.<br/>
 			descendants: order by number of descendants at all levels below subject node.<br/>
 			children: order by number of children at one level below subject node.<br/>
@@ -116,3 +116,30 @@ _The result of a CIDR query plus a single IP address_
 
 We could even exclude the host 10.16.161.48 which is included in the output by just listing the exact hosts we wanted.  
 ```zabbix-map -ip "10.16.161.46, 10.16.161.49, 10.16.161.53"```  
+
+<h3 id="src">Source (-src)</h3>  
+The data source that zabbix map will use to generate the map. 
+
+api  
+If taking the data directly from Zabbix then you will want to connect to the Zabbix API, therefore the value here should be 'api' which is the default value. Whenever we pull data from Zabbix using the API as the source, we store the response from Zabbix in a cache file (see the section on cache file name later). 
+
+file  
+You can use the data stored in the cache file as the source for zabbix map instead of pulling directly from the API, which is achieve by setting the source (-src) to 'file'. This approach is particularly useful when you want to run zabbix map with the Zabbix server disconnected from the target network such as during debugging or development. When someone reports a problem with zabbix map the development team will ask for the cache file so that we can run the map generation process in our lab away from the target Zabbix installation.  
+
+<h3 id="out">Output Destination (-out)</h3>
+To where should zabbix map push the generated map. At the moment the only two options are 'api' or 'bmp', however the 'bmp' option is only implemented in a development version of zabbix map which produces a network topology map in bitmap format. Due to this development being incomplete, I have chosen to leave the code out of this published version until I am happy to integrate it. This option switch is foreseen for when such development is complete.  
+
+For now only use 'api' for this parameter (default value).
+
+<h3 id="cache">Cache File Name</h3>
+This is the name of the cache file that will either be written to (when parameter src is set to 'api') or read from (when parameter src is set to 'file'). If parameter src is set to 'api' and the file is already existing, the target file will be overwritten. if parameter src is set to 'file' and the file does not exist the code will silently fail. Example:  
+
+```zabbix-map -cache "dev.jarray"```
+
+[[/images/DevJarray.png|Cache file output]]  
+_Cache file output_
+
+If you are experiencing unexpected behaviour with zabbix map and the generated map sent to Zabbix is not as expected, be sure to take a copy of the last cache file and send it to the development team as this is a crucial piece of diagnostic data.
+
+<h3 id="orderby">Order By</h3>
+This parameter allows you to define the order of nodes within all individual trees. This does not affect the order of the trees within the forest itself, which is the result of a 2D rectangle packing algorithm.
