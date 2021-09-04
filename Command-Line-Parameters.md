@@ -131,7 +131,7 @@ To where should zabbix map push the generated map. At the moment the only two op
 
 For now only use 'api' for this parameter (default value).
 
-<h3 id="cache">Cache File Name</h3>
+<h3 id="cache">Cache File Name (-cache)</h3>
 This is the name of the cache file that will either be written to (when parameter src is set to 'api') or read from (when parameter src is set to 'file'). If parameter src is set to 'api' and the file is already existing, the target file will be overwritten. if parameter src is set to 'file' and the file does not exist the code will silently fail. Example:  
 
 ```zabbix-map -cache "dev.jarray"```
@@ -141,7 +141,7 @@ _Cache file output_
 
 If you are experiencing unexpected behaviour with zabbix map and the generated map sent to Zabbix is not as expected, be sure to take a copy of the last cache file and send it to the development team as this is a crucial piece of diagnostic data.
 
-<h3 id="orderby">Order By</h3>
+<h3 id="orderby">Order By (-orderby)</h3>
 This parameter allows you to define the order of nodes within all individual trees. This does not affect the order of the trees within the forest itself, which is the result of a 2D rectangle packing algorithm.
 
 At the time of writing there are six options, comprised of three order types ascending and the same three order types descending. Each type will be discussed along with an example output in Zabbix for that order by clause.
