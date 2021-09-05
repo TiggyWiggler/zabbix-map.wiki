@@ -268,9 +268,15 @@ If we now set teh node space to zero on both axis with the command ```zabbix-map
 _Node space zero on both axis_
 
 <h3 id="username">Username (-u)</h3>
-This is the username for the Zabbix server account which has the ability to read and write data to the JSON API, and has authority to create and delete maps. The default Admin username could be supplied by the command ```zabbix-map -u Admin``` or ```zabbix-map -u "Admin"```.
+This is the username for the Zabbix server account which has the ability to read and write data to the JSON API, and has authority to create and delete maps. The default Admin username could be supplied by the command: 
+
+```zabbix-map -u Admin``` or ```zabbix-map -u "Admin"```.
 
 <h3 id="password">Password (-p)</h3>
-This is the password for the Zabbix server account which has the ability to read and write data to the JSON API, and has authority to create and delete maps. The password is supplied in clear text and could be provided with the following commands ```zabbix-map -p P@$$word1``` or ```zabbix-map -p P@$$word1"```. Providing both the username and password would look like this:
+This is the password for the Zabbix server account which has the ability to read and write data to the JSON API, and has authority to create and delete maps. The password is supplied in clear text and could be provided with the following commands
+
+```zabbix-map -p P@$$word1``` or ```zabbix-map -p P@$$word1"```. 
+
+Providing both the username and password would look like this:
 
 ```zabbix-map -u "Admin" -p "P@$$word1"```
