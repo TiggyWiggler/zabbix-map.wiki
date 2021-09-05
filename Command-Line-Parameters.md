@@ -65,6 +65,14 @@ example: ```zabbix-map -map "test map" -ip "192.168.4.0\24, 192.168.4.101" -u ad
 			<td><a href="#nodespace">-nodespace</a></td>
 			<td>Spacing between nodes within the map. Assumes nodes have zero size themselves. Two values required if given. X axis first, Y axis second.<br/>example: <code>-nodespace "100.0, 50.0"</code></td>
 		</tr>
+		<tr>
+			<td><a href="#phosts">-phosts</a></td>
+			<td>Pseudo Hosts. Pseudo hosts are devices found via the LLDP record of a given device, but not present in the Zabbix dataset. Default value is 1. If 1 is set then pseudo hosts are included in the generated map, if 0 then pseudo hosts are not included.</td>
+		</tr>
+		<tr>
+			<td><a href="#phubs">-phubs</a></td>
+			<td>Pseudo Hubs. Pseudo hubs are used to represent multiple links to a single port or unspecified port. Default value is 1. If 1 is set then pseudo hubs are included in the generated map, if 0 then pseudo hubs are not included.</td>
+		</tr>
 		<tr>	
 			<td><a href="#username">-u</a></td>
 			<td>Username to be used for the connection to Zabbix server. Plaintext.</td>
@@ -267,13 +275,31 @@ If we now set teh node space to zero on both axis with the command ```zabbix-map
 [[/images/NodeSpace_0_0.png|Node Spacing is zero on both axis]]  
 _Node space zero on both axis_
 
+<h3 id="phosts">Pseudo Hosts (-phosts)</h3>
+Zabbix has multiple ways to identify and find host devices. Once a host is identified it is then stored in the internal database. zabbix-map uses the data from LLDP (Link Layer Discovery Protocol) to discover what devices a given host is connected to, and then attempts to connect the hosts that are in the zabbix database with each other using this LLDP data. The LLDP data usually includes devices not currentl identified within Zabbix, be that because they are in a different subnet or VLAN than is currently being scanned, or because they are out of scope of the discovery filters. 
+
+if phosts is set to zero (0) then these additional hosts are ignored and only the ones that are within Zabbix will be shown on the map. If phosts is set to 1 (default value) then the additional devices discovered via LLDP will be shown on the map as pseudo hosts.
+
+[[/images/phosts_1.png|Pseudo hosts are enabled]]  
+_Pseudo hosts are enabled_
+
+In the previous image the pseudo hosts function is enabled. All of the hosts shown on the map exist in the Zabbix database with the exception of the furthest right child of the first tree. You can see in this case that the IP address is not known and instead the chassis Id (in this case the device MAC address) is shown instead.
+
+<h3 id="phubs">Pseudo Hubs (-phubs)</h3>
+Pseudo hubs can be used to show connections when more than two devices are shown connected together. This can be because the devices are connected through a hub (rather than a switch) or because the switch to which the devices are connected does not report LLDP information (e.g. VMWare vSwitches do not report LLDP data). 
+
+In the image below you can see that two pseudo hubs have been inserted into the map to show the connections between three different devices (the third device is off screen in both cases but the connecting link is visible).
+
+[[/images/pseudohubs.png|Pseudo hubs]]  
+_Example pseudo hubs_
+
 <h3 id="username">Username (-u)</h3>
 This is the username for the Zabbix server account which has the ability to read and write data to the JSON API, and has authority to create and delete maps. The default Admin username could be supplied by the command: 
 
 ```zabbix-map -u Admin``` or ```zabbix-map -u "Admin"```.
 
 <h3 id="password">Password (-p)</h3>
-This is the password for the Zabbix server account which has the ability to read and write data to the JSON API, and has authority to create and delete maps. The password is supplied in clear text and could be provided with the following commands
+This is the password for the Zabbix server account which has the ability to read and write data to the JSON API, and has authority to create and delete maps. The password is supplied in clear text and could be provided with the following command:
 
 ```zabbix-map -p P@$$word1``` or ```zabbix-map -p P@$$word1"```. 
 
