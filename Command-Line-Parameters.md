@@ -58,11 +58,11 @@ example: ```zabbix-map -map "test map" -ip "192.168.4.0\24, 192.168.4.101" -u ad
 			example: <code>-orderby "descendants,childrenDesc"</code></td>
 		</tr>
 		<tr>	
-			<td>-padding</td>
+			<td><a href="#padding">-padding</a></td>
 			<td>padding of each tree. Applied to sides counter clockwise from north position. Four values required if given. Comma separated.<br/> example: <code>-padding "100.0, 50.0, 100.0, 50.0"</code></td>
 		</tr>
 		<tr>	
-			<td>-nodespace</td>
+			<td><a href="#nodespace">-nodespace</a></td>
 			<td>Spacing between nodes within the map. Assumes nodes have zero size themselves. Two values required if given. X axis first, Y axis second.<br/>example: <code>-nodespace "100.0, 50.0"</code></td>
 		</tr>
 		<tr>	
@@ -229,3 +229,40 @@ While the output looks no different, the order is now set according to both filt
 _Example map with order by children, descendants descending applied_
 
 Here we now see that the two nodes called "Pseudo hub" below the root node 10.17.97.11 have changed their respective positions so that they follow the order for descendants descending respective to each other. Note that this will not affect the order that was set previously respective to other nodes as a result of the children order by clause.
+
+<h3 id="padding">Padding (-padding)</h3>
+This is the spacing between each tree within the forest, it has not impact on the spacing between hosts within a tree (see Node Spacing). Remembering that a tree is and one or more interconnected hosts then we can see from the image below that we have three trees in our forest. The top tree has four hosts and the remaining two trees have one host each. The image shows paddings at their default value (50.0 on all four faces).
+
+[[/images/PaddingDefault.png|Default Padding]]  
+_Default padding_
+
+The previous image shows a padding value of 50.0 in all four directions. This could be explicitly set at the command line in the following way:
+
+```zabbix-map -padding "50.0, 50.0, 50.0, 50.0"```
+
+The four terms refer to the top padding, right padding, bottom padding, left padding in that order. If we set the top padding to zero with the command ```zabbix-map -padding "0.0, 50.0, 50.0, 50.0"``` then the map would appear as follows.
+
+[[/images/PaddingZeroTop.png|Padding zero at the top]]  
+_Padding is zero at the top_
+
+You can see that the top of the top tree is against the border of the map, however there is space between that tree and the trees below as a product of the bottom padding.
+
+<h3 id="nodespace">Node Spacing (-nodespace)</h3>
+This is the spacing between nodes (hosts) within a tree, it has no impact on the spacing between trees (see Padding). Remembering that a tree is and one or more interconnected hosts then we can see from the image below that we have three trees in our forest. The top tree has four hosts and the remaining two trees have one host each. The image shows node spacing set to its default values (100.0 on both axis).
+
+[[/images/NodeSpaceDefault.png|Default Node Spacing]]  
+_Default node spacing_
+
+The previous image shows a node spacing value of 100.0 on both axis. This could be explicitly set at the command line in the following way:
+
+```zabbix-map -nodespace "100.0, 100.0"```
+
+The two terms refer to the x axis space, y axis space in that order. If we reduce the node space to zero on the x axis with the command ```zabbix-map -nodespace "0.0, 100.0"``` then the map would appear as follows.
+
+[[/images/NodeSpace_0_100.png|Node Spacing is zero on the X axis]]  
+_Node space zero on the X axis_
+
+If we now set teh node space to zero on both axis with the command ```zabbix-map -nodespace "0.0, 0.0"``` then the mpa would appear as follows.
+
+[[/images/NodeSpace_0_0.png|Node Spacing is zero on both axis]]  
+_Node space zero on both axis_
