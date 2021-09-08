@@ -73,6 +73,11 @@ example: ```zabbix-map -map "test map" -ip "192.168.4.0\24, 192.168.4.101" -u ad
 			<td><a href="#phubs">-phubs</a></td>
 			<td>Pseudo Hubs. Pseudo hubs are used to represent multiple links to a single port or unspecified port. Default value is 1. If 1 is set then pseudo hubs are included in the generated map, if 0 then pseudo hubs are not included.</td>
 		</tr>
+		<tr>
+			<td><a href="#ll">-ll</a></td>
+			<td>Link Labels. Default value is 0, where value is set to 1 all links between hosts will be populated with labels that show the port allocations on either side of the link. The order of 
+			text in the label is guaranteed to be correct in relation to the position of the connected hosts.</td>
+		</tr>
 		<tr>	
 			<td><a href="#username">-u</a></td>
 			<td>Username to be used for the connection to Zabbix server. Plaintext.</td>
@@ -292,6 +297,12 @@ In the image below you can see that two pseudo hubs have been inserted into the 
 
 [[/images/pseudohubs.png|Pseudo hubs]]  
 _Example pseudo hubs_
+
+<h3 id="ll">Link Labels (-ll)</h3>
+Link Labels. Default value is 0, where value is set to 1 all links between hosts will be populated with labels that show the port allocations on either side of the link. The order of text in the label is guaranteed to be correct in relation to the position of the connected hosts.
+
+[[/images/LinkLabels.png|Link Labels]]  
+_Example link labels_
 
 <h3 id="username">Username (-u)</h3>
 This is the username for the Zabbix server account which has the ability to read and write data to the JSON API, and has authority to create and delete maps. The default Admin username could be supplied by the command: 
